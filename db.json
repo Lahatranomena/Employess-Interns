@@ -5,7 +5,7 @@
       "firstname": "Alice",
       "lastname": "Martin",
       "email": "alice@company.com",
-      "department": "Informatique",
+      "department": "IT",
       "salary": 2800,
       "active": true
     },
@@ -23,7 +23,7 @@
       "firstname": "Clara",
       "lastname": "Nguyen",
       "email": "clara@company.com",
-      "department": "RH",
+      "department": "HR",
       "salary": 2500,
       "active": false
     },
@@ -34,6 +34,67 @@
       "email": "ralahatranomena@gmail.com",
       "department": "IT",
       "salary": 3000,
+      "active": true
+    },
+    {
+      "id": 5,
+      "firstname": "Sophie",
+      "lastname": "Bernard",
+      "email": "sophie.bernard@company.com",
+      "department": "Finance",
+      "salary": 3200,
+      "active": true
+    }
+  ],
+  "interns": [
+    {
+      "id": 1,
+      "firstname": "Thomas",
+      "lastname": "Dubois",
+      "email": "thomas.dubois@intern.com",
+      "department": "IT",
+      "managerId": 1,
+      "isPaid": true,
+      "active": true
+    },
+    {
+      "id": 2,
+      "firstname": "Emma",
+      "lastname": "Petit",
+      "email": "emma.petit@intern.com",
+      "department": "Marketing",
+      "managerId": 2,
+      "isPaid": true,
+      "active": true
+    },
+    {
+      "id": 3,
+      "firstname": "Lucas",
+      "lastname": "Moreau",
+      "email": "lucas.moreau@intern.com",
+      "department": "Finance",
+      "managerId": 5,
+      "isPaid": false,
+      "active": true
+    },
+    {
+      "id": 4,
+      "firstname": "Chloe",
+      "lastname": "Leroy",
+      "email": "chloe.leroy@intern.com",
+      "department": "IT",
+      "managerId": 1,
+      "isPaid": true,
+      "active": true
+    },
+    {
+      "id": 5,
+      "firstname": "Hugo",
+      "lastname": "Simon",
+      "email": "hugo.simon@intern.com",
+      "department": "Marketing",
+      "managerId": 2,
+      "isPaid": false,
       "active": true
     }
   ]
