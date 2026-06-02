@@ -10,13 +10,14 @@ import {
     EditButton,
     useRecordContext
 } from "react-admin";
+import { ManagerCard } from "./ManagerCard";
 
 const ShowActions = () => {
     const record = useRecordContext();
     return (
         <TopToolbar>
-            <ListButton />      
-            <EditButton record={record} /> 
+            <ListButton />
+            <EditButton record={record} />
         </TopToolbar>
     );
 };
@@ -30,28 +31,23 @@ const InternShowTitle = () => {
 export const InternShow = () => {
     return (
         <Show title={<InternShowTitle />} actions={<ShowActions />}>
-            <SimpleShowLayout>                
-
+            <SimpleShowLayout>
                 <TextField source="firstname" label="First name" />
-                
                 <TextField source="lastname" label="Last name" />
-                
                 <TextField source="email" label="Email" />
-                
                 <TextField source="department" label="Department" />
                 
                 <ReferenceField 
                     source="managerId" 
                     reference="employees" 
                     label="Manager"
-                    link="show"  
+                    link="show"
                 >
                     <TextField source="firstname" />
                     <TextField source="lastname" />
                 </ReferenceField>
                 
                 <BooleanField source="isPaid" label="Is paid?" />
-                
                 <NumberField 
                     source="salary" 
                     label="Salary"
@@ -60,8 +56,9 @@ export const InternShow = () => {
                         currency: "EUR"
                     }}
                 />
-                
                 <BooleanField source="active" label="Active" />
+                
+                <ManagerCard />
                 
             </SimpleShowLayout>
         </Show>
