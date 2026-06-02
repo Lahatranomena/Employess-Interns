@@ -6,6 +6,8 @@ import { EmployeeEdit } from "./employees/EmployeeEdit";
 import { EmployeeShow } from "./employees/EmployeeShow";
 import { InternList } from "./interns/InternList";
 import { InternCreate } from "./interns/InternCreate";
+import { InternEdit } from "./interns/InternEdit";
+import { InternShow } from "./interns/InternShow";
 
 
 const dataProvider = jsonServerProvider("http://localhost:3002");
@@ -25,6 +27,8 @@ export const App = () => {
                 name="interns" 
                 list={InternList}
                 create={InternCreate}
+                edit={InternEdit}
+                show={InternShow}
             />
         </Admin>
     );
