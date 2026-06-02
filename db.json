@@ -55,6 +55,7 @@
       "department": "IT",
       "managerId": 1,
       "isPaid": true,
+      "salary": 1200,
       "active": true
     },
     {
@@ -65,6 +66,7 @@
       "department": "Marketing",
       "managerId": 2,
       "isPaid": true,
+      "salary": 1100,
       "active": true
     },
     {
@@ -75,6 +77,7 @@
       "department": "Finance",
       "managerId": 5,
       "isPaid": false,
+      "salary": null,
       "active": true
     },
     {
@@ -85,6 +88,7 @@
       "department": "IT",
       "managerId": 1,
       "isPaid": true,
+      "salary": 1300,
       "active": true
     },
     {
@@ -95,6 +99,7 @@
       "department": "Marketing",
       "managerId": 2,
       "isPaid": false,
+      "salary": null,
       "active": true
     }
   ]
