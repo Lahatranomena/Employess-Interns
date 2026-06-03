@@ -1,5 +1,6 @@
 import {
     Show,
+    SimpleShowLayout,
     TextField,
     NumberField,
     BooleanField,
@@ -10,7 +11,6 @@ import {
     TabbedShowLayout,
     Tab
 } from "react-admin";
-
 import { InternsByManager } from "../interns/InternsByManager";
 import { DepartmentStats } from "../interns/DepartmentsStats";
 
@@ -30,15 +30,17 @@ const EmployeeShowTitle = () => {
     return `Employee: ${record.firstname} ${record.lastname}`;
 };
 
-export const EmployeeShow = () => {
+const EmployeeContent = () => {
     const record = useRecordContext();
-    const employeeId = record?.id;
-    const department = record?.department;
+    
+    if (!record) return null;
+    
+    const employeeId = record.id;
 
     return (
-        <Show title={<EmployeeShowTitle />} actions={<ShowActions />}>
-            <TabbedShowLayout>
-                <Tab label="Information">
+        <TabbedShowLayout>
+            <Tab label="Information">
+                <SimpleShowLayout>
                     <TextField source="firstname" label="First name" />
                     <TextField source="lastname" label="Last name" />
                     <TextField source="email" label="Email" />
@@ -52,23 +54,24 @@ export const EmployeeShow = () => {
                         }}
                     />
                     <BooleanField source="active" label="Active" />
-                </Tab>
+                </SimpleShowLayout>
+            </Tab>
 
-                <Tab label="Department Stats">
-                    {department && employeeId && (
-                        <DepartmentStats 
-                            department={department} 
-                            currentEmployeeId={employeeId} 
-                        />
-                    )}
-                </Tab>
+            <Tab label="Active Interns Count">
+                <DepartmentStats managerId={employeeId} />
+            </Tab>
 
-                <Tab label="Interns">
-                    {employeeId && (
-                        <InternsByManager managerId={employeeId} /> 
-                    )}
-                </Tab>
-            </TabbedShowLayout>
+            <Tab label="All Interns List">
+                <InternsByManager managerId={employeeId} />
+            </Tab>
+        </TabbedShowLayout>
+    );
+};
+
+export const EmployeeShow = () => {
+    return (
+        <Show title={<EmployeeShowTitle />} actions={<ShowActions />}>
+            <EmployeeContent />
         </Show>
     );
 };
