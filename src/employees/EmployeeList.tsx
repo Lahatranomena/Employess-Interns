@@ -9,25 +9,24 @@ import {
     TextField,
     SearchInput
 } from "react-admin";
+import { QuickStatusToggle } from "./QuickStatusToggle";
 
 const EmployeeFilters = [
     <SearchInput 
         source="q" 
         alwaysOn 
         resettable 
-        placeholder="Search employees" 
+        placeholder="Search employee..." 
     />,
     <SelectInput
-        source="department"     
-        label="Departement"
+        source="department"
+        label="Department"
         alwaysOn
         choices={[
-            { id: "Informatique", name: "Informatique" },
+            { id: "IT", name: "IT" },
             { id: "Marketing", name: "Marketing" },
-            { id: "RH", name: "RH" },
+            { id: "HR", name: "HR" },
             { id: "Finance", name: "Finance" },
-            { id: "IT", name: "IT" },        
-            { id: "Sales", name: "Sales" },  
         ]}
     />
 ];
@@ -35,18 +34,20 @@ const EmployeeFilters = [
 export const EmployeeList = () => (
     <List filters={EmployeeFilters} perPage={5}>
         <Datagrid rowClick="show">
-            <TextField source="firstname" />  
-            <TextField source="lastname" />    
-            <TextField source="email" />      
-            <TextField source="department" /> 
+            <TextField source="firstname" label="First name" />
+            <TextField source="lastname" label="Last name" />
+            <TextField source="email" label="Email" />
+            <TextField source="department" label="Department" />
             <NumberField
-                source="salary"         
+                source="salary"
+                label="Salary"
                 options={{
                     style: "currency",
                     currency: "EUR",
                 }}
             />
-            <BooleanField source="active" /> 
+            <BooleanField source="active" label="Active" />
+            <QuickStatusToggle />
             <EditButton />
             <DeleteButton />
         </Datagrid>

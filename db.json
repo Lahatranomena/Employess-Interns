@@ -28,15 +28,6 @@
       "active": false
     },
     {
-      "id": 4,
-      "firstname": "Lahatra",
-      "lastname": "Nomena",
-      "email": "ralahatranomena@gmail.com",
-      "department": "IT",
-      "salary": 3000,
-      "active": true
-    },
-    {
       "id": 5,
       "firstname": "Sophie",
       "lastname": "Bernard",

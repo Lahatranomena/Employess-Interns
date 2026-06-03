@@ -3,22 +3,16 @@ import {
     Datagrid,
     TextField,
     BooleanField,
-    FunctionField,
+    SelectInput,
     EditButton,
     DeleteButton,
     SearchInput,
-    SelectInput,
-    ReferenceField,
-    NumberField
+    FunctionField
 } from "react-admin";
+import { QuickInternCreate } from "../interns/QuickInternsCreate";
 
 const internFilters = [
-    <SearchInput
-        source="q"
-        alwaysOn
-        resettable
-        placeholder="Search intern by name or email..."
-    />,
+    <SearchInput source="q" alwaysOn resettable placeholder="Search intern..." />,
     <SelectInput
         source="department"
         label="Department"
@@ -41,45 +35,47 @@ const internFilters = [
     />
 ];
 
-export const InternList = () => {
-    return (
-        <List filters={internFilters}>
-            <Datagrid rowClick="show">
-                <TextField source="firstname" label="First name" />
-                <TextField source="lastname" label="Last name" />
-                <TextField source="email" label="Email" />
-                <TextField source="department" label="Department" />
-
-                <ReferenceField
-                    source="managerId"
-                    reference="employees"
-                    label="Manager"
-                    link="show"
-                >
-                    <TextField source="firstname" />
-                    <TextField source="lastname" />
-                </ReferenceField>
-
-                <BooleanField source="isPaid" label="Is paid" />
-
-                <FunctionField
-                    label="Salary"
-                    render={record => {
-                        if (record.isPaid === true && record.salary) {
-                            return new Intl.NumberFormat('en-US', {
-                                style: 'currency',
-                                currency: 'EUR'
-                            }).format(record.salary);
-                        }
-                        return "—";
-                    }}
-                />
-
-                <BooleanField source="active" label="Active" />
-
-                <EditButton />
-                <DeleteButton />
-            </Datagrid>
-        </List>
-    )
-}
+export const InternList = () => (
+    <List filters={internFilters} perPage={5}>
+        <QuickInternCreate />
+        
+        <Datagrid rowClick="show">
+            <TextField source="firstname" label="First name" />
+            <TextField source="lastname" label="Last name" />
+            <TextField source="email" label="Email" />
+            <TextField source="department" label="Department" />
+            
+            <FunctionField
+                label="Manager"
+                render={record => {
+                    const managers: Record<number, string> = {
+                        1: "Alice Martin",
+                        2: "Bob Dupont",
+                        4: "Lahatra Nomena",
+                        5: "Sophie Bernard"
+                    };
+                    return managers[record.managerId] || `Employee #${record.managerId}`;
+                }}
+            />
+            
+            <BooleanField source="isPaid" label="Is paid?" />
+            
+            <FunctionField
+                label="Salary"
+                render={record => {
+                    if (record.isPaid === true && record.salary) {
+                        return new Intl.NumberFormat('en-US', {
+                            style: 'currency',
+                            currency: 'EUR'
+                        }).format(record.salary);
+                    }
+                    return "—";
+                }}
+            />
+            
+            <BooleanField source="active" label="Active" />
+            <EditButton />
+            <DeleteButton />
+        </Datagrid>
+    </List>
+);
