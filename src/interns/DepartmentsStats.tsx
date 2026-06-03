@@ -1,29 +1,27 @@
 import { useGetList, Identifier } from "react-admin";
-import { 
-    Card, 
-    CardContent, 
-    Typography, 
-    Box, 
-    CircularProgress 
+import {
+    Card,
+    CardContent,
+    Typography,
+    Box,
+    CircularProgress
 } from "@mui/material";
 
-// Définir le type correct pour les props
 interface DepartmentStatsProps {
     department: string;
-    currentEmployeeId: Identifier;  // ← Utiliser Identifier (qui peut être string ou number)
+    currentEmployeeId: Identifier;
 }
 
-export const DepartmentStats = ({ 
+export const DepartmentStats = ({
     department,
-    currentEmployeeId 
+    currentEmployeeId
 }: DepartmentStatsProps) => {
-    // Récupérer tous les employés actifs du département
-    const { 
-        data: employees, 
-        isLoading, 
-        error 
+    const {
+        data: employees,
+        isLoading,
+        error
     } = useGetList('employees', {
-        filter: { 
+        filter: {
             department: department,
             active: true
         },
@@ -51,23 +49,22 @@ export const DepartmentStats = ({
             <Card sx={{ mt: 2, mb: 2, backgroundColor: '#e8f5e9' }}>
                 <CardContent>
                     <Typography variant="body2" color="error">
-                        ❌ Unable to load department stats
+                        Unable to load department stats
                     </Typography>
                 </CardContent>
             </Card>
         );
     }
 
-    // Comparer les IDs (convertir en string pour la comparaison)
     const colleaguesCount = employees?.filter(emp => String(emp.id) !== String(currentEmployeeId)).length || 0;
 
     return (
         <Card sx={{ mt: 2, mb: 2, backgroundColor: '#e8f5e9' }}>
             <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                    🏢 Department Statistics
+                    Department Statistics
                 </Typography>
-                
+
                 <Box textAlign="center" p={2}>
                     <Typography variant="h3" color="secondary">
                         {colleaguesCount}
@@ -75,7 +72,7 @@ export const DepartmentStats = ({
                     <Typography variant="body1" color="textSecondary">
                         Active colleagues in {department}
                     </Typography>
-                    
+
                     {colleaguesCount === 0 && (
                         <Typography variant="body2" color="textSecondary" sx={{ mt: 1 }}>
                             You are the only active employee in this department

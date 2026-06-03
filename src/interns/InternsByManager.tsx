@@ -1,25 +1,25 @@
 import { useGetList, List, Datagrid, TextField, BooleanField, NumberField, Identifier } from "react-admin";
-import { 
-    Card, 
-    CardContent, 
-    Typography, 
-    Box, 
-    CircularProgress 
+import {
+    Card,
+    CardContent,
+    Typography,
+    Box,
+    CircularProgress
 } from "@mui/material";
 
 interface InternsByManagerProps {
-    managerId: Identifier;  // ← Utiliser Identifier (compatible avec string ou number)
+    managerId: Identifier;
 }
 
 export const InternsByManager = ({ managerId }: InternsByManagerProps) => {
-    const { 
-        data: interns, 
-        isLoading, 
-        error, 
-        total 
+    const {
+        data: interns,
+        isLoading,
+        error,
+        total
     } = useGetList('interns', {
-        filter: { 
-            managerId: managerId  // Identifier fonctionne avec number et string
+        filter: {
+            managerId: managerId
         },
         pagination: { page: 1, perPage: 100 },
         sort: { field: 'firstname', order: 'ASC' }
@@ -45,7 +45,7 @@ export const InternsByManager = ({ managerId }: InternsByManagerProps) => {
             <Card sx={{ mt: 2, mb: 2 }}>
                 <CardContent>
                     <Typography variant="h6" color="error">
-                        ❌ Error loading interns
+                        Error loading interns
                     </Typography>
                     <Typography variant="body2" color="error">
                         {error.message || "Unable to load interns data."}
@@ -60,7 +60,7 @@ export const InternsByManager = ({ managerId }: InternsByManagerProps) => {
             <Card sx={{ mt: 2, mb: 2, backgroundColor: '#f5f5f5' }}>
                 <CardContent>
                     <Typography variant="body1" color="textSecondary" textAlign="center">
-                        📭 No interns assigned to this manager
+                        No interns assigned to this manager
                     </Typography>
                 </CardContent>
             </Card>
@@ -71,9 +71,9 @@ export const InternsByManager = ({ managerId }: InternsByManagerProps) => {
         <Card sx={{ mt: 2, mb: 2 }}>
             <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                    👨‍🎓 Stagiaires encadrés ({total})
+                    Stagiaires encadrés ({total})
                 </Typography>
-                
+
                 <List resource="interns" disableSyncWithLocation>
                     <Datagrid data={interns} total={total} rowClick="show">
                         <TextField source="firstname" label="Prénom" />
@@ -81,8 +81,8 @@ export const InternsByManager = ({ managerId }: InternsByManagerProps) => {
                         <TextField source="email" label="Email" />
                         <TextField source="department" label="Département" />
                         <BooleanField source="isPaid" label="Rémunéré ?" />
-                        <NumberField 
-                            source="salary" 
+                        <NumberField
+                            source="salary"
                             label="Salaire"
                             options={{
                                 style: "currency",
