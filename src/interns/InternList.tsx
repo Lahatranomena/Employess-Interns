@@ -9,6 +9,8 @@ import {
     SearchInput,
     FunctionField
 } from "react-admin";
+import { Box } from "@mui/material";
+
 import { QuickInternCreate } from "../interns/QuickInternsCreate";
 
 const internFilters = [
@@ -37,7 +39,9 @@ const internFilters = [
 
 export const InternList = () => (
     <List filters={internFilters} perPage={5}>
-        <QuickInternCreate />
+        <Box display="flex" justifyContent="flex-end" mb={2}>
+            <QuickInternCreate />
+        </Box>
         
         <Datagrid rowClick="show">
             <TextField source="firstname" label="First name" />
